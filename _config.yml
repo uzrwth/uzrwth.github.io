@@ -7,5 +7,14 @@ markdown: kramdown
 permalink: /:year/:month/:day/:title/
 timezone: Asia/Shanghai
 
+# Giscus 评论：在 https://giscus.app/ 选择仓库和分类后填入下方 ID。
+giscus:
+  repo: uzrwth/uzrwth.github.io
+  repo_id: R_kgDOWcejow
+  category: Announcements
+  category_id: DIC_kwDOWcejo84DODCS
+  theme: noborder_light
+  lang: en
+
 exclude:
   - README.md
