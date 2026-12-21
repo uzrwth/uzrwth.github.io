@@ -1,0 +1,27 @@
+---
+layout: default
+---
+
+<section class="intro">
+  <p class="eyebrow">NOTES & IDEAS</p>
+  <h1>你好，欢迎来访。</h1>
+  <p class="lead">这里用来记录所见、所想，以及值得慢慢琢磨的事。</p>
+</section>
+
+<section aria-labelledby="posts-heading">
+  <h2 class="section-title" id="posts-heading">最近文章</h2>
+  {% assign posts = site.posts %}
+  {% if posts.size > 0 %}
+    <ul class="post-list">
+      {% for post in posts %}
+        <li class="post-item">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">还没有文章。新建一篇 Markdown，开始记录吧。</p>
+  {% endif %}
+</section>

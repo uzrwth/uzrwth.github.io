@@ -1,0 +1,11 @@
+title: 简记
+description: 一处安静记录想法的地方
+url: ""
+baseurl: ""
+lang: zh-CN
+markdown: kramdown
+permalink: /:year/:month/:day/:title/
+timezone: Asia/Shanghai
+
+exclude:
+  - README.md
