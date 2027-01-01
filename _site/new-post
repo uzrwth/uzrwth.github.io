@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Create a dated Jekyll post from its title."""
+
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+
+def main() -> int:
+    if len(sys.argv) != 2 or not sys.argv[1].strip():
+        print('用法: ./new-post "文章标题"', file=sys.stderr)
+        return 2
+
+    title = sys.argv[1].strip()
+    slug = re.sub(r"[\s\-]+", "-", title)
+    slug = re.sub(r"[^\w\u4e00-\u9fff-]", "", slug, flags=re.UNICODE).strip("-")
+    if not slug:
+        print("标题里没有可用于文件名的字符。", file=sys.stderr)
+        return 2
+
+    path = Path("_posts") / f"{date.today().isoformat()}-{slug}.md"
+    if path.exists():
+        print(f"文件已存在: {path}", file=sys.stderr)
+        return 1
+
+    content = f"---\nlayout: post\ntitle: {json.dumps(title, ensure_ascii=False)}\n---\n\n开始写作……\n"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+    print(f"已创建: {path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

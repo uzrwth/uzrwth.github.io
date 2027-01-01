@@ -33,7 +33,7 @@ h1, h2, p { margin-top: 0; }
 .post-item p { margin: 3px 0 0; color: var(--muted); font-size: 0.9rem; }
 .empty { color: var(--muted); }
 .article-header { margin-bottom: 38px; }
-.article-content { font-size: 1rem; }
+.article-content { font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", serif; font-size: 1rem; }
 .article-content h2 { margin: 2em 0 0.6em; font-size: 1.35rem; }
 .article-content p { margin-bottom: 1.25em; }
 .comments { margin-top: 48px; }
